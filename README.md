@@ -2,9 +2,8 @@
 
 Sistema web full-stack que digitaliza la operación diaria de un local gastronómico (inspirado en la operatoria real de McDonald's): **control de vencimientos**, **punto de venta (POS)**, **comandas de cocina en tiempo real** y **trazabilidad de stock por lotes** con enfoque en auditoría sanitaria.
 
-El proyecto nació de una necesidad real: como empleado del local, detecté que el control de vida útil de los alimentos se hacía con etiquetas manuales, lo que generaba errores operativos. Este sistema reemplaza ese proceso de punta a punta.
+El proyecto nació de una necesidad real: como empleado del local, se detectó que el control de vida útil de los alimentos se hacía con etiquetas manuales, lo que generaba errores operativos. Este sistema reemplaza ese proceso de punta a punta.
 
-> 🎓 Desarrollado en el marco de la materia **Taller Web I** (Tecnicatura en Desarrollo Web, UNLaM).
 
 ---
 
@@ -151,11 +150,6 @@ src/main/resources/
 
 ## 👥 Autores
 
-Proyecto desarrollado en equipo para Taller Web I (UNLaM).
-
 - **Tahiel Recchia** — [LinkedIn](https://www.linkedin.com/in/tahiel-recchia/) · [GitHub](https://github.com/Tahiel-Recchia)
 - **Santi Gismondi** — [GitHub](https://github.com/santigismondi)
 - **Carlos Rizzetti** — [GitHub](https://github.com/CarlosRizzetti)
-Proyecto desarrollado en equipo para Taller Web I (UNLaM).
-
-- **Tahiel Recchia** — [LinkedIn](https://www.linkedin.com/in/tahiel-recchia/) · [GitHub](https://github.com/Tahiel-Recchia)
