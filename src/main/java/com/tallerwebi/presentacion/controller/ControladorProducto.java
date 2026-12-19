@@ -103,6 +103,34 @@ public class ControladorProducto {
     return new ModelAndView("funcionalidadesAdmin/producto/gestion", modelo);
   }
 
+  @RequestMapping(value = "/admin/producto/{id}/desactivar", method = RequestMethod.POST)
+  public String desactivarProducto(
+    @PathVariable Long id,
+    RedirectAttributes redirectAttributes
+  ) {
+    try {
+      Producto producto = servicioProducto.obtenerProductoPorId(id);
+
+      if (producto != null && servicioLote.stockDisponibleDe(producto) > 0) {
+        redirectAttributes.addFlashAttribute(
+          "error",
+          "No se puede eliminar el producto porque todavía tiene stock disponible. Primero debes gestionar sus lotes."
+        );
+        return "redirect:/admin/productos";
+      }
+
+      servicioProducto.desactivarProducto(id);
+      redirectAttributes.addFlashAttribute(
+        "mensajeExito",
+        "El producto se eliminó correctamente"
+      );
+    } catch (IllegalArgumentException e) {
+      redirectAttributes.addFlashAttribute("error", e.getMessage());
+    }
+
+    return "redirect:/admin/productos";
+  }
+
   @RequestMapping(path = "/category/{id}/products", method = RequestMethod.GET)
   public ModelAndView mostrarProductosPorCategoria(
     @PathVariable Long id,
@@ -152,6 +180,11 @@ public class ControladorProducto {
   ) {
     ModelMap modelo = new ModelMap();
     Producto producto = servicioProducto.obtenerProductoConReglas(id);
+
+    if (producto == null || !Boolean.TRUE.equals(producto.getEstaActivo())) {
+      return new ModelAndView("redirect:/dashboard");
+    }
+
     Set<ReglaVencimiento> reglas = producto.getReglas();
     CategoriaDto categoriaDto = (CategoriaDto) session.getAttribute(CATEGORIA);
     Integer stockDisponible = servicioLote.stockDisponibleDe(producto);
@@ -188,6 +221,15 @@ public class ControladorProducto {
   ) {
     final String email = AuthenticationUtils.obtenerEmailDeAutenticacion(authentication);
     Producto producto = servicioProducto.obtenerProductoConReglas(id);
+
+    if (producto == null || !Boolean.TRUE.equals(producto.getEstaActivo())) {
+      redirectAttributes.addFlashAttribute(
+        "error",
+        "No se pueden generar vencimientos de un producto eliminado"
+      );
+      return "redirect:/dashboard";
+    }
+
     Categoria categoria = determinarCategoria(producto, categoryId);
 
     boolean isAdmin = authentication
