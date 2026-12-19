@@ -28,6 +28,18 @@
 
 <div th:fragment="content" class="p-6">
 
+  <div
+    th:if="${mensajeExito}"
+    th:text="${mensajeExito}"
+    class="mb-4 p-4 rounded-xl bg-green-100 text-green-800 font-bold">
+  </div>
+
+  <div
+    th:if="${error}"
+    th:text="${error}"
+    class="mb-4 p-4 rounded-xl bg-red-100 text-red-800 font-bold">
+  </div>
+
   <!-- Filtro por categoría -->
   <form th:action="@{/admin/productos}" method="GET" class="mb-6 flex flex-wrap gap-3 items-center">
     <span class="text-sm font-bold text-gray-700 uppercase tracking-wider">Filtrar:</span>
@@ -58,6 +70,7 @@
           <th class="px-6 py-3">Categorías</th>
           <th class="px-6 py-3 text-center">Stock actual</th>
           <th class="px-6 py-3 text-center">Gestionar stock</th>
+          <th class="px-6 py-3 text-center">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -87,6 +100,19 @@
                class="inline-flex items-center px-3 py-2 bg-green-600 text-white border-b-4 border-green-800 rounded-xl text-xs font-black uppercase tracking-wider active:border-b-0 active:translate-y-1 transition-all hover:opacity-90">
               + Agregar lote
             </a>
+          </td>
+
+          <td class="px-6 py-4 text-center">
+            <form
+              th:action="@{/admin/producto/{id}/desactivar(id=${p.id})}"
+              method="POST"
+              onsubmit="return confirm('¿Estás seguro de que deseas eliminar este producto? Esta acción lo quitará de los listados activos.');">
+              <button
+                type="submit"
+                class="inline-flex items-center px-3 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition">
+                Eliminar
+              </button>
+            </form>
           </td>
 
         </tr>
