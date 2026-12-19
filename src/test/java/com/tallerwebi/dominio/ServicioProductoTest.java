@@ -482,6 +482,64 @@ public class ServicioProductoTest {
     verify(repositorioProductoMock, times(1)).obtenerTodos();
   }
 
+  // --- Desactivar producto ---
+
+  @Test
+  @DisplayName("Desactivar producto existente")
+  public void desactivarProductoDeberiaCambiarSuEstadoAInactivo() {
+    Producto producto = new Producto();
+    producto.setId(1L);
+    producto.setNombre("Hamburguesa");
+    producto.setEstaActivo(true);
+
+    when(repositorioProductoMock.obtenerProductoPorId(1L)).thenReturn(producto);
+
+    servicioProducto.desactivarProducto(1L);
+
+    assertFalse(producto.getEstaActivo());
+    verify(repositorioProductoMock, times(1)).actualizar(producto);
+  }
+
+  @Test
+  @DisplayName("Desactivar producto inexistente")
+  public void desactivarProductoInexistenteDeberiaLanzarExcepcion() {
+    when(repositorioProductoMock.obtenerProductoPorId(99L)).thenReturn(null);
+
+    assertThrows(
+      IllegalArgumentException.class,
+      () -> servicioProducto.desactivarProducto(99L)
+    );
+
+    verify(repositorioProductoMock, never()).actualizar(any(Producto.class));
+  }
+
+  @Test
+  @DisplayName("Desactivar producto con ID inválido")
+  public void desactivarProductoConIdInvalidoDeberiaLanzarExcepcion() {
+    assertThrows(
+      IllegalArgumentException.class,
+      () -> servicioProducto.desactivarProducto(-1L)
+    );
+
+    verify(repositorioProductoMock, never()).obtenerProductoPorId(any());
+  }
+
+  @Test
+  @DisplayName("No permitir desactivar un producto que ya está inactivo")
+  public void desactivarProductoYaInactivoDeberiaLanzarExcepcion() {
+    Producto producto = new Producto();
+    producto.setId(1L);
+    producto.setEstaActivo(false);
+    when(repositorioProductoMock.obtenerProductoPorId(1L)).thenReturn(producto);
+
+    assertThrows(
+      IllegalArgumentException.class,
+      () -> servicioProducto.desactivarProducto(1L)
+    );
+
+    verify(repositorioProductoMock, never()).actualizar(any(Producto.class));
+  }
+
   // --- Helper ---
 
   private ProductoDto datoValidos() {
