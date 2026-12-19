@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface ServicioProducto {
   void crearProducto(ProductoDto datos);
+  void desactivarProducto(Long id);
   List<Producto> listarProductos(Long categoriaId);
   Producto obtenerProductoPorId(Long id);
   List<Producto> obtenerTodosLosProductos();
