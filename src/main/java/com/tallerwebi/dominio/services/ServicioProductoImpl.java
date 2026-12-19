@@ -66,6 +66,26 @@ public class ServicioProductoImpl implements ServicioProducto {
   }
 
   @Override
+  public void desactivarProducto(Long id) {
+    if (id == null || id <= 0) {
+      throw new IllegalArgumentException("El ID del producto no es válido");
+    }
+
+    Producto producto = repositorioProducto.obtenerProductoPorId(id);
+
+    if (producto == null) {
+      throw new IllegalArgumentException("El producto que intentás eliminar no existe");
+    }
+
+    if (Boolean.FALSE.equals(producto.getEstaActivo())) {
+      throw new IllegalArgumentException("El producto ya se encuentra eliminado");
+    }
+
+    producto.setEstaActivo(false);
+    repositorioProducto.actualizar(producto);
+  }
+
+  @Override
   public List<Producto> listarProductos(Long categoriaId) {
     if (categoriaId != null) {
       return repositorioProducto.obtenerProductosPorCategoria(categoriaId);
